@@ -9,10 +9,10 @@ jobs:
       - uses: microsoft/setup-msbuild@v2
 
       - name: Compile
-        run: msbuild kdmapper.sln /p:Configuration=Release /p:Platform=x64 /p:OutDir=C:\output\
+        run: msbuild kdmapper.sln /p:Configuration=Release /p:Platform=x64
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: kdmapper-ready
-          path: C:\output\kdmapper.exe
+          path: "**/*.exe"
